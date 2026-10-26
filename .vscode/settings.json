@@ -4,6 +4,8 @@
     "source.organizeImports": "explicit"
   },
   "editor.formatOnSave": true,
+  "javascript.preferences.quoteStyle": "double",
+  "typescript.preferences.quoteStyle": "double",
   "eslint.enable": true,
   "eslint.workingDirectories": [{ "mode": "auto" }],
   "eslint.validate": ["javascript", "javascriptreact", "json", "typescript", "typescriptreact"],

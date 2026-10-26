@@ -23,7 +23,8 @@
     "build": "tsc",
     "lint": "eslint --ext .js,.ts --ignore-path .gitignore .",
     "postinstall": "syncpack format",
-    "homey:deploy": "homey app run"
+    "homey:deploy": "homey app run",
+    "homey:publish": "homey app publish"
   },
   "type": "module"
 }
