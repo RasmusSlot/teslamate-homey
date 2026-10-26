@@ -1,12 +1,7 @@
-import Homey from 'homey';
+import { App } from "homey";
 
-export default class MyApp extends Homey.App {
-
-  /**
-   * onInit is called when the app is initialized.
-   */
+export default class MyApp extends App {
   async onInit() {
-    this.log('MyApp has been initialized');
+    this.log("MyApp has been initialized");
   }
-
 }
