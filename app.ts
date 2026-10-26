@@ -1,4 +1,6 @@
-import { App } from "homey";
+import Homey from "homey";
+
+const { App } = Homey;
 
 export default class MyApp extends App {
   async onInit() {
