@@ -5,6 +5,7 @@
   "compatibility": ">=12.4.0",
   "sdk": 3,
   "runtime": "nodejs",
+  "brandColor": "#363636",
   "platforms": [
     "local"
   ],
@@ -27,5 +28,28 @@
     "name": "Rasmus Slot",
     "email": "rasmusslot@gmail.com"
   },
-  "esm": true
+  "esm": true,
+  "drivers": [
+    {
+      "name": {
+        "en": "Vehicle"
+      },
+      "class": "car",
+      "capabilities": [
+        "measure_battery"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/vehicle/assets/images/small.png",
+        "large": "/drivers/vehicle/assets/images/large.png",
+        "xlarge": "/drivers/vehicle/assets/images/xlarge.png"
+      },
+      "id": "vehicle"
+    }
+  ]
 }

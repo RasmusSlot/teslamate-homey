@@ -4,6 +4,7 @@
   "compatibility": ">=12.4.0",
   "sdk": 3,
   "runtime": "nodejs",
+  "brandColor": "#363636",
   "platforms": [
     "local"
   ],
