@@ -1,6 +1,9 @@
 {
   "name": "com.rasmusslot.teslamate",
   "version": "1.0.0",
+  "dependencies": {
+    "mqtt": "^5.16.1"
+  },
   "devDependencies": {
     "@tsconfig/node16": "^16.1.9",
     "@types/homey": "npm:homey-apps-sdk-v3-types@^0.3.12",
@@ -23,8 +26,9 @@
     "build": "tsc",
     "homey:deploy": "homey app run",
     "homey:publish": "homey app publish",
-    "lint": "eslint --ext .js,.ts --ignore-path .gitignore .",
-    "postinstall": "syncpack format"
+    "lint": "eslint --ext .js,.ts,.mts --ignore-path .gitignore .",
+    "postinstall": "syncpack format",
+    "test": "pnpm build && node --test .homeybuild/test/*.test.js"
   },
   "type": "module"
 }

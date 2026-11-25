@@ -18,6 +18,12 @@
     "tools"
   ],
   "permissions": [],
+  "api": {
+    "testMqttConnection": {
+      "method": "POST",
+      "path": "/mqtt/test"
+    }
+  },
   "images": {
     "small": "/assets/images/small.png",
     "large": "/assets/images/large.png",
