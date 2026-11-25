@@ -28,6 +28,7 @@
     "name": "Rasmus Slot",
     "email": "rasmusslot@gmail.com"
   },
+  "support": "mailto:rasmusslot@gmail.com",
   "esm": true,
   "drivers": [
     {
