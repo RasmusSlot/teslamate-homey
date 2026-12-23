@@ -1,7 +1,7 @@
 import { isIP } from "node:net";
 import mqtt, { type IClientOptions, type MqttClient } from "mqtt";
 
-export type BrokerTestSettings = {
+export type BrokerSettings = {
   host: string;
   port: number;
   username: string;
@@ -10,7 +10,7 @@ export type BrokerTestSettings = {
   caCertificate: string;
 };
 
-type MqttConnect = (options: IClientOptions) => MqttClient;
+export type MqttConnect = (options: IClientOptions) => MqttClient;
 
 const CONNECTION_TIMEOUT_MS = 10_000;
 
@@ -31,7 +31,7 @@ function isValidHost(host: string): boolean {
   ));
 }
 
-function sanitizeConnectionError(error: unknown, settings: BrokerTestSettings): Error {
+export function sanitizeConnectionError(error: unknown, settings: BrokerSettings): Error {
   let message = error instanceof Error ? error.message : "MQTT connection failed.";
   for (const secret of [settings.username, settings.password, settings.caCertificate]) {
     if (secret) message = message.split(secret).join("[redacted]");
@@ -40,7 +40,7 @@ function sanitizeConnectionError(error: unknown, settings: BrokerTestSettings): 
 }
 function discardMqttLog(): void {}
 
-export function parseBrokerTestSettings(value: unknown): BrokerTestSettings {
+export function parseBrokerSettings(value: unknown): BrokerSettings {
   if (typeof value !== "object" || value === null || Array.isArray(value)) {
     throw new Error("Broker settings are invalid.");
   }
@@ -77,22 +77,29 @@ export function parseBrokerTestSettings(value: unknown): BrokerTestSettings {
   };
 }
 
-export function testMqttConnection(
-  settings: BrokerTestSettings,
-  connect: MqttConnect = mqtt.connect,
-  timeoutMs = CONNECTION_TIMEOUT_MS,
-): Promise<void> {
-  const options: IClientOptions = {
+export function brokerConnectionOptions(settings: BrokerSettings): IClientOptions {
+  return {
     protocol: settings.tls ? "mqtts" : "mqtt",
     host: settings.host,
     port: settings.port,
     username: settings.username,
     password: settings.password,
     log: discardMqttLog,
-    reconnectPeriod: 0,
-    connectTimeout: timeoutMs,
+    connectTimeout: CONNECTION_TIMEOUT_MS,
     ...(settings.tls ? { rejectUnauthorized: true } : {}),
     ...(settings.tls && settings.caCertificate ? { ca: settings.caCertificate } : {}),
+  };
+}
+
+export function testMqttConnection(
+  settings: BrokerSettings,
+  connect: MqttConnect = mqtt.connect,
+  timeoutMs = CONNECTION_TIMEOUT_MS,
+): Promise<void> {
+  const options: IClientOptions = {
+    ...brokerConnectionOptions(settings),
+    reconnectPeriod: 0,
+    connectTimeout: timeoutMs,
   };
 
   let client: MqttClient;

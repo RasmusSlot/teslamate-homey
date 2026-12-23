@@ -1,31 +1,30 @@
-import Homey from 'homey';
+import Homey from "homey";
+/* eslint-disable import/no-unresolved, import/extensions, node/no-missing-import -- TypeScript emits .js files from .ts sources. */
+import type TeslaMateApp from "../../app.js";
+import type VehicleDevice from "./device.js";
+/* eslint-enable import/no-unresolved, import/extensions, node/no-missing-import */
 
-export default class MyDriver extends Homey.Driver {
+export default class VehicleDriver extends Homey.Driver {
 
-  /**
-   * onInit is called when the driver is initialized.
-   */
   public override async onInit() {
-    this.log('MyDriver has been initialized');
+    const { teslaMate } = this.homey.app as TeslaMateApp;
+
+    const syncDevices = (vehicleId?: string) => {
+      for (const device of this.getDevices() as VehicleDevice[]) {
+        if (vehicleId === undefined || device.vehicleId === vehicleId) device.sync();
+      }
+    };
+    teslaMate.on("connection", () => syncDevices());
+    teslaMate.on("battery", (vehicleId) => syncDevices(vehicleId));
   }
 
-  /**
-   * onPairListDevices is called when a user is adding a device and the 'list_devices' view is called.
-   * This should return an array with the data of devices that are available for pairing.
-   */
   public override async onPairListDevices() {
-    return [
-      // Example device data, note that `store` is optional
-      // {
-      //   name: 'My Device',
-      //   data: {
-      //     id: 'my-device',
-      //   },
-      //   store: {
-      //     address: '127.0.0.1',
-      //   },
-      // },
-    ];
+    const { teslaMate } = this.homey.app as TeslaMateApp;
+    if (!teslaMate.connected) {
+      throw new Error("Not connected to the MQTT broker. Check the broker settings in the TeslaMate app settings.");
+    }
+
+    return teslaMate.getVehicles().map(({ id, name }) => ({ name, data: { id } }));
   }
 
 }

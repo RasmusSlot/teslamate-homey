@@ -1,58 +1,30 @@
-/* eslint-disable @typescript-eslint/no-misused-promises */
-// All methods are awaited, but some of the types are outdated.
+import Homey from "homey";
+/* eslint-disable import/no-unresolved, import/extensions, node/no-missing-import -- TypeScript emits .js files from .ts sources. */
+import type TeslaMateApp from "../../app.js";
+/* eslint-enable import/no-unresolved, import/extensions, node/no-missing-import */
 
-import Homey from 'homey';
+export default class VehicleDevice extends Homey.Device {
 
-export default class MyDevice extends Homey.Device {
+  get vehicleId(): string {
+    return this.getData().id;
+  }
 
-  /**
-   * onInit is called when the device is initialized.
-   */
   public override async onInit() {
-    this.log('MyDevice has been initialized');
+    this.sync();
   }
 
-  /**
-   * onAdded is called when the user adds the device, called just after pairing.
-   */
-  public override async onAdded() {
-    this.log('MyDevice has been added');
-  }
+  /** Applies the shared client's current state. The driver calls this whenever that state changes. */
+  public sync(): void {
+    const { teslaMate } = this.homey.app as TeslaMateApp;
+    const availability = teslaMate.connected
+      ? this.setAvailable()
+      : this.setUnavailable("Not connected to the MQTT broker.");
+    availability.catch(this.error);
 
-  /**
-   * onSettings is called when the user updates the device's settings.
-   * @param {object} event the onSettings event data
-   * @param {object} event.oldSettings The old settings object
-   * @param {object} event.newSettings The new settings object
-   * @param {string[]} event.changedKeys An array of keys changed since the previous version
-   * @returns {Promise<string|void>} return a custom message that will be displayed
-   */
-  public override async onSettings({
-    oldSettings,
-    newSettings,
-    changedKeys,
-  }: {
-    oldSettings: { [key: string]: boolean | string | number | undefined | null };
-    newSettings: { [key: string]: boolean | string | number | undefined | null };
-    changedKeys: string[];
-  }): Promise<string | void> {
-    this.log('MyDevice settings were changed');
-  }
-
-  /**
-   * onRenamed is called when the user updates the device's name.
-   * This method can be used this to synchronise the name to the device.
-   * @param {string} name The new name
-   */
-  public override async onRenamed(name: string) {
-    this.log('MyDevice was renamed');
-  }
-
-  /**
-   * onDeleted is called when the user deleted the device.
-   */
-  public override async onDeleted() {
-    this.log('MyDevice has been deleted');
+    const batteryLevel = teslaMate.getBatteryLevel(this.vehicleId);
+    if (batteryLevel !== undefined) {
+      this.setCapabilityValue("measure_battery", batteryLevel).catch(this.error);
+    }
   }
 
 }

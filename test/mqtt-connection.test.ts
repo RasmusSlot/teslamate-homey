@@ -5,13 +5,13 @@ import { test } from "node:test";
 import type { IClientOptions, MqttClient } from "mqtt";
 /* eslint-disable import/no-unresolved, import/extensions, node/no-missing-import -- TypeScript emits mqtt-connection.js from mqtt-connection.ts. */
 import {
-  parseBrokerTestSettings,
+  parseBrokerSettings,
   testMqttConnection,
-  type BrokerTestSettings,
+  type BrokerSettings,
 } from "../mqtt-connection.js";
 /* eslint-enable import/no-unresolved, import/extensions, node/no-missing-import */
 
-const validSettings: BrokerTestSettings = {
+const validSettings: BrokerSettings = {
   host: "127.0.0.1",
   port: 1883,
   username: "mqtt-user",
@@ -42,20 +42,20 @@ function createFakeClient() {
 }
 
 await test("parses a valid broker test payload", () => {
-  assert.deepEqual(parseBrokerTestSettings(validPayload), validSettings);
+  assert.deepEqual(parseBrokerSettings(validPayload), validSettings);
 });
 
 await test("rejects a missing broker host", () => {
-  assert.throws(() => parseBrokerTestSettings({ ...validPayload, host: " " }), /host/i);
+  assert.throws(() => parseBrokerSettings({ ...validPayload, host: " " }), /host/i);
 });
 
 await test("rejects a broker URL where a hostname is required", () => {
-  assert.throws(() => parseBrokerTestSettings({ ...validPayload, host: "mqtt://broker.local" }), /host/i);
+  assert.throws(() => parseBrokerSettings({ ...validPayload, host: "mqtt://broker.local" }), /host/i);
 });
 
 await test("rejects invalid broker ports", () => {
   for (const port of [0, 65536, 1883.5, "1883"]) {
-    assert.throws(() => parseBrokerTestSettings({ ...validPayload, port }), /port/i);
+    assert.throws(() => parseBrokerSettings({ ...validPayload, port }), /port/i);
   }
 });
 
