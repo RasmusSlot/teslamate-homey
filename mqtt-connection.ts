@@ -106,11 +106,13 @@ export function testMqttConnection(
     let settled = false;
     let onConnect: () => void;
     let onError: (error: Error) => void;
+    let onClose: () => void;
     const finish = (error?: Error) => {
       if (settled) return;
       settled = true;
       client.removeListener("connect", onConnect);
       client.removeListener("error", onError);
+      client.removeListener("close", onClose);
 
       let failure = error;
       try {
@@ -127,8 +129,10 @@ export function testMqttConnection(
     };
     onConnect = () => finish();
     onError = (error) => finish(error);
+    onClose = () => finish(new Error("Broker closed the connection before acknowledging it."));
 
     client.once("connect", onConnect);
     client.once("error", onError);
+    client.once("close", onClose);
   });
 }

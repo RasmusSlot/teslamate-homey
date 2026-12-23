@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { EventEmitter } from "node:events";
+import { EventEmitter, once } from "node:events";
+import { createServer, type AddressInfo } from "node:net";
 import { test } from "node:test";
 import type { IClientOptions, MqttClient } from "mqtt";
 /* eslint-disable import/no-unresolved, import/extensions, node/no-missing-import -- TypeScript emits mqtt-connection.js from mqtt-connection.ts. */
@@ -100,6 +101,22 @@ await test("closes a client after MQTT.js reports its connection timeout", async
 
   assert.equal(capturedOptions?.connectTimeout, 5);
   assert.equal(fake.endCalls, 1);
+});
+
+await test("rejects when the broker closes the connection before acknowledging it", { timeout: 5_000 }, async () => {
+  const server = createServer((socket) => {
+    socket.once("data", () => socket.end());
+  });
+  server.unref();
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  const { port } = server.address() as AddressInfo;
+
+  try {
+    await assert.rejects(testMqttConnection({ ...validSettings, port }, undefined, 1_000), /closed the connection/i);
+  } finally {
+    server.close();
+  }
 });
 
 await test("uses plain MQTT options without TLS certificate settings", async () => {
