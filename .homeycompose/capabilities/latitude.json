@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Latitude"
+  },
+  "units": {
+    "en": "°"
+  },
+  "min": -90,
+  "max": 90,
+  "decimals": 5,
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "uiComponent": "sensor"
+}

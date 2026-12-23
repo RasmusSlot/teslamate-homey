@@ -1,0 +1,9 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Geofence"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor"
+}
