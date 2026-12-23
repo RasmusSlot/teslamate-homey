@@ -1,0 +1,34 @@
+{
+  "name": "com.rasmusslot.teslamate",
+  "version": "1.0.0",
+  "dependencies": {
+    "mqtt": "^5.16.1"
+  },
+  "devDependencies": {
+    "@tsconfig/node16": "^16.1.9",
+    "@types/homey": "npm:homey-apps-sdk-v3-types@^0.3.12",
+    "@types/node": "^26.6.5",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "eslint": "~8.57.1",
+    "eslint-config-athom": "~4.0.2",
+    "homey": "~4.6.1",
+    "syncpack": "^15.3.3",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
+  },
+  "engines": {
+    "node": ">=24",
+    "pnpm": ">=10",
+    "npm": "please-use-pnpm",
+    "yarn": "please-use-pnpm"
+  },
+  "packageManager": "pnpm@10.17.1+sha512.17c560fca4867ae9473a3899ad84a88334914f379be46d455cbf92e5cf4b39d34985d452d2583baf19967fa76cb5c17bc9e245529d0b98745721aa7200ecaf7a",
+  "scripts": {
+    "build": "tsc",
+    "homey:deploy": "homey app run",
+    "homey:publish": "homey app publish",
+    "lint": "eslint --ext .js,.ts,.mts --ignore-path .gitignore .",
+    "postinstall": "syncpack format",
+    "test": "pnpm build && node --test .homeybuild/test/*.test.js"
+  },
+  "type": "module"
+}

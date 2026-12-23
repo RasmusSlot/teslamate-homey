@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <!-- The '/homey.js' script must be included in your settings view to work -->
+    <script
+      type="text/javascript"
+      src="/homey.js"
+      data-origin="settings"
+    ></script>
+  </head>
+  <body>
+    <header class="homey-header">
+      <h1 class="homey-title" data-i18n="settings.title">
+        <!-- This will be filled with the translated string with key 'settings.title'. -->
+      </h1>
+      <p class="homey-subtitle" data-i18n="settings.subtitle">
+        <!-- This field will also be translated -->
+      </p>
+    </header>
+
+    <form id="settingsForm">
+      <fieldset class="homey-form-fieldset">
+        <legend class="homey-form-legend">MQTT Broker Settings</legend>
+
+        <div class="homey-form-group">
+          <label class="homey-form-label" for="brokerHost">Broker host</label>
+          <input class="homey-form-input" id="brokerHost" type="text" required />
+        </div>
+        <div class="homey-form-group">
+          <label class="homey-form-label" for="brokerPort">Broker port</label>
+          <input class="homey-form-input" id="brokerPort" type="number" min="1" max="65535" value="1883" required />
+        </div>
+        <div class="homey-form-group">
+          <label class="homey-form-label" for="username">Username</label>
+          <input class="homey-form-input" id="username" type="text" value="" />
+        </div>
+        <div class="homey-form-group">
+          <label class="homey-form-label" for="password">Password</label>
+          <input class="homey-form-input" id="password" type="password" value="" />
+        </div>
+        <div class="homey-form-group">
+          <label class="homey-form-label" for="tlsEnabled">Use TLS</label>
+          <input class="homey-form-input" id="tlsEnabled" type="checkbox" />
+        </div>
+        <div class="homey-form-group">
+          <label class="homey-form-label" for="caCertificate">Trusted CA certificate (PEM, optional)</label>
+          <p>Used only when TLS is enabled. Paste a trusted CA certificate in PEM format; certificate and hostname verification remain enabled.</p>
+          <textarea class="homey-form-input" id="caCertificate" rows="6" spellcheck="false"></textarea>
+        </div>
+      </fieldset>
+
+      <button id="testConnection" type="button" class="homey-button-secondary">Test connection</button>
+      <button id="save" type="submit" class="homey-button-primary-full">Save changes</button>
+      <p id="connectionStatus" role="status" aria-live="polite"></p>
+    </form>
+
+    <script type="text/javascript">
+      // a method named 'onHomeyReady' must be present in your code
+      function onHomeyReady(Homey) {
+        // Tell Homey we're ready to be displayed
+        Homey.ready();
+
+        var settingsFormElement = document.getElementById("settingsForm");
+        var brokerHostElement = document.getElementById("brokerHost");
+        var brokerPortElement = document.getElementById("brokerPort");
+        var usernameElement = document.getElementById("username");
+        var passwordElement = document.getElementById("password");
+        var tlsEnabledElement = document.getElementById("tlsEnabled");
+        var caCertificateElement = document.getElementById("caCertificate");
+        var saveElement = document.getElementById("save");
+        var testElement = document.getElementById("testConnection");
+        var statusElement = document.getElementById("connectionStatus");
+
+        var settings = {
+          brokerHost: { element: brokerHostElement, defaultValue: "" },
+          brokerPort: { element: brokerPortElement, defaultValue: 1883 },
+          username: { element: usernameElement, defaultValue: "" },
+          password: { element: passwordElement, defaultValue: "" },
+          tlsEnabled: { element: tlsEnabledElement, defaultValue: false },
+          caCertificate: { element: caCertificateElement, defaultValue: "" },
+        };
+
+        Object.keys(settings).forEach(function (key) {
+          Homey.get(key, function (err, value) {
+            if (err) return Homey.alert(err);
+            var setting = settings[key];
+            if (key === "tlsEnabled") {
+              setting.element.checked = value === true;
+            } else {
+              setting.element.value = value == null ? setting.defaultValue : value;
+            }
+          });
+        });
+
+        settingsFormElement.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (!settingsFormElement.reportValidity()) return;
+
+          saveElement.disabled = true;
+          statusElement.textContent = "Saving settings…";
+          var values = {
+            brokerHost: brokerHostElement.value.trim(),
+            brokerPort: Number(brokerPortElement.value),
+            username: usernameElement.value,
+            password: passwordElement.value,
+            tlsEnabled: tlsEnabledElement.checked,
+            caCertificate: caCertificateElement.value,
+          };
+          var writes = Object.keys(values).map(function (key) {
+            return new Promise(function (resolve, reject) {
+              Homey.set(key, values[key], function (err) {
+                if (err) return reject(err);
+                resolve();
+              });
+            });
+          });
+
+          Promise.all(writes)
+            .then(function () {
+              statusElement.textContent = "Settings saved.";
+            })
+            .catch(function (err) {
+              statusElement.textContent = "Unable to save settings.";
+              Homey.alert(err);
+            })
+            .finally(function () {
+              saveElement.disabled = false;
+            });
+        });
+        testElement.addEventListener("click", function () {
+          if (!settingsFormElement.reportValidity()) return;
+
+          testElement.disabled = true;
+          statusElement.textContent = "Testing MQTT connection...";
+          var payload = {
+            host: brokerHostElement.value.trim(),
+            port: Number(brokerPortElement.value),
+            username: usernameElement.value,
+            password: passwordElement.value,
+            tls: tlsEnabledElement.checked,
+            caCertificate: caCertificateElement.value,
+          };
+
+          Homey.api("POST", "/mqtt/test", payload, function (err, result) {
+            if (err) {
+              statusElement.textContent = "Connection test request failed.";
+            } else if (result && result.ok) {
+              statusElement.textContent = "MQTT connection successful.";
+            } else {
+              statusElement.textContent = result && result.message
+                ? result.message
+                : "MQTT connection test failed.";
+            }
+            testElement.disabled = false;
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "name": {
+    "en": "Vehicle"
+  },
+  "class": "car",
+  "capabilities": [
+    "measure_battery"
+  ],
+  "energy": {
+    "electricCar": true
+  },
+  "pair": [
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png"
+  }
+}
