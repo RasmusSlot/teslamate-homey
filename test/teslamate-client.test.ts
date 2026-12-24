@@ -74,6 +74,19 @@ await test("discovers vehicles by car id, falling back when a car has no name", 
   ]);
 });
 
+await test("knows a vehicle's model, or null when TeslaMate reports none", () => {
+  const { client, connections } = setup();
+  client.configure(settings);
+  connections[0].open({ "teslamate/cars/1/model": "Cybertruck", "teslamate/cars/2/battery_level": "40" });
+  assert.deepEqual(client.getVehicles().map(({ id, model }) => ({ id, model })), [
+    { id: "1", model: "Cybertruck" },
+    { id: "2", model: null },
+  ]);
+
+  connections[0].publish("teslamate/cars/1/model", "");
+  assert.equal(client.getVehicle("1")?.model, null);
+});
+
 function reportedStates(property: string, payloads: string[]) {
   const { client, connections } = setup();
   const changes: unknown[] = [];

@@ -9,6 +9,8 @@ Configure the broker host and port, username, and password in the app settings. 
 
 Save working broker settings first, then add a **Vehicle** device in Homey. The app lists every car TeslaMate publishes under `teslamate/cars/<car id>/`; a custom `MQTT_NAMESPACE` is not supported. Each device becomes unavailable while the app is disconnected from the broker. The app reconnects automatically. Vehicles added with an earlier version get new values automatically.
 
+Model S, 3, X, Y and Cybertruck get their own icon. Homey sets the icon when a vehicle is added, so remove and re-add a vehicle to change it.
+
 | Value | Source |
 | --- | --- |
 | Battery | `battery_level` |
