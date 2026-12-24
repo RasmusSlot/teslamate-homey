@@ -43,5 +43,9 @@
     "name": "Rasmus Slot",
     "email": "rasmusslot@gmail.com"
   },
-  "support": "mailto:rasmusslot@gmail.com"
+  "support": "mailto:rasmusslot@gmail.com",
+  "source": "https://github.com/RasmusSlot/teslamate-homey",
+  "bugs": {
+    "url": "https://github.com/RasmusSlot/teslamate-homey/issues"
+  }
 }
