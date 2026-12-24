@@ -1,0 +1,259 @@
+{
+  "triggers": [
+    {
+      "id": "charging_started",
+      "title": {
+        "en": "Charging started"
+      },
+      "highlight": true
+    },
+    {
+      "id": "charging_stopped",
+      "title": {
+        "en": "Charging stopped"
+      },
+      "hint": {
+        "en": "When charging completes, is stopped or the cable is unplugged while charging."
+      }
+    },
+    {
+      "id": "battery_dropped_below",
+      "title": {
+        "en": "The battery dropped below..."
+      },
+      "titleFormatted": {
+        "en": "The battery dropped below [[level]]%"
+      },
+      "highlight": true,
+      "args": [
+        {
+          "type": "number",
+          "name": "level",
+          "title": {
+            "en": "Battery level"
+          },
+          "placeholder": {
+            "en": "20"
+          },
+          "min": 1,
+          "max": 100,
+          "step": 1
+        }
+      ],
+      "tokens": [
+        {
+          "name": "battery",
+          "type": "number",
+          "title": {
+            "en": "Battery level"
+          },
+          "example": 19
+        }
+      ]
+    },
+    {
+      "id": "geofence_entered",
+      "title": {
+        "en": "Arrived at a geofence"
+      },
+      "titleFormatted": {
+        "en": "Arrived at [[geofence]]"
+      },
+      "hint": {
+        "en": "Enter the name of the geofence as it appears in TeslaMate."
+      },
+      "highlight": true,
+      "args": [
+        {
+          "type": "text",
+          "name": "geofence",
+          "title": {
+            "en": "Geofence"
+          },
+          "placeholder": {
+            "en": "Home"
+          }
+        }
+      ],
+      "tokens": [
+        {
+          "name": "geofence",
+          "type": "string",
+          "title": {
+            "en": "Geofence"
+          },
+          "example": {
+            "en": "Home"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geofence_left",
+      "title": {
+        "en": "Left a geofence"
+      },
+      "titleFormatted": {
+        "en": "Left [[geofence]]"
+      },
+      "hint": {
+        "en": "Enter the name of the geofence as it appears in TeslaMate."
+      },
+      "highlight": true,
+      "args": [
+        {
+          "type": "text",
+          "name": "geofence",
+          "title": {
+            "en": "Geofence"
+          },
+          "placeholder": {
+            "en": "Home"
+          }
+        }
+      ],
+      "tokens": [
+        {
+          "name": "geofence",
+          "type": "string",
+          "title": {
+            "en": "Geofence"
+          },
+          "example": {
+            "en": "Home"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vehicle_locked_true",
+      "title": {
+        "en": "The car was locked"
+      }
+    },
+    {
+      "id": "vehicle_locked_false",
+      "title": {
+        "en": "The car was unlocked"
+      }
+    },
+    {
+      "id": "doors_open_true",
+      "title": {
+        "en": "A door was opened"
+      }
+    },
+    {
+      "id": "doors_open_false",
+      "title": {
+        "en": "All doors were closed"
+      }
+    },
+    {
+      "id": "windows_open_true",
+      "title": {
+        "en": "A window was opened"
+      }
+    },
+    {
+      "id": "windows_open_false",
+      "title": {
+        "en": "All windows were closed"
+      }
+    },
+    {
+      "id": "climate_on_true",
+      "title": {
+        "en": "Climate turned on"
+      }
+    },
+    {
+      "id": "climate_on_false",
+      "title": {
+        "en": "Climate turned off"
+      }
+    },
+    {
+      "id": "measure_inside_temperature_changed",
+      "title": {
+        "en": "The inside temperature changed"
+      },
+      "tokens": [
+        {
+          "name": "measure_inside_temperature",
+          "type": "number",
+          "title": {
+            "en": "Inside temperature"
+          },
+          "example": 21.5
+        }
+      ]
+    },
+    {
+      "id": "measure_outside_temperature_changed",
+      "title": {
+        "en": "The outside temperature changed"
+      },
+      "tokens": [
+        {
+          "name": "measure_outside_temperature",
+          "type": "number",
+          "title": {
+            "en": "Outside temperature"
+          },
+          "example": 21.5
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "is_at_geofence",
+      "title": {
+        "en": "The car !{{is|isn't}} at a geofence"
+      },
+      "titleFormatted": {
+        "en": "The car !{{is|isn't}} at [[geofence]]"
+      },
+      "hint": {
+        "en": "Enter the name of the geofence as it appears in TeslaMate."
+      },
+      "args": [
+        {
+          "type": "text",
+          "name": "geofence",
+          "title": {
+            "en": "Geofence"
+          },
+          "placeholder": {
+            "en": "Home"
+          }
+        }
+      ]
+    },
+    {
+      "id": "is_locked",
+      "title": {
+        "en": "The car !{{is|isn't}} locked"
+      }
+    },
+    {
+      "id": "has_doors_open",
+      "title": {
+        "en": "The car !{{has|doesn't have}} a door open"
+      }
+    },
+    {
+      "id": "has_windows_open",
+      "title": {
+        "en": "The car !{{has|doesn't have}} a window open"
+      }
+    },
+    {
+      "id": "is_climate_on",
+      "title": {
+        "en": "Climate !{{is|isn't}} on"
+      }
+    }
+  ]
+}

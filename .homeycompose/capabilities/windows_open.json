@@ -1,0 +1,17 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Windows open"
+  },
+  "insightsTitleTrue": {
+    "en": "Window opened"
+  },
+  "insightsTitleFalse": {
+    "en": "Windows closed"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/window.svg"
+}

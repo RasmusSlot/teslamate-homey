@@ -1,0 +1,17 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Doors open"
+  },
+  "insightsTitleTrue": {
+    "en": "Door opened"
+  },
+  "insightsTitleFalse": {
+    "en": "Doors closed"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/door.svg"
+}

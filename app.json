@@ -36,6 +36,397 @@
   },
   "support": "mailto:rasmusslot@gmail.com",
   "esm": true,
+  "flow": {
+    "triggers": [
+      {
+        "id": "charging_started",
+        "title": {
+          "en": "Charging started"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "charging_stopped",
+        "title": {
+          "en": "Charging stopped"
+        },
+        "hint": {
+          "en": "When charging completes, is stopped or the cable is unplugged while charging."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "battery_dropped_below",
+        "title": {
+          "en": "The battery dropped below..."
+        },
+        "titleFormatted": {
+          "en": "The battery dropped below [[level]]%"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          },
+          {
+            "type": "number",
+            "name": "level",
+            "title": {
+              "en": "Battery level"
+            },
+            "placeholder": {
+              "en": "20"
+            },
+            "min": 1,
+            "max": 100,
+            "step": 1
+          }
+        ],
+        "tokens": [
+          {
+            "name": "battery",
+            "type": "number",
+            "title": {
+              "en": "Battery level"
+            },
+            "example": 19
+          }
+        ]
+      },
+      {
+        "id": "geofence_entered",
+        "title": {
+          "en": "Arrived at a geofence"
+        },
+        "titleFormatted": {
+          "en": "Arrived at [[geofence]]"
+        },
+        "hint": {
+          "en": "Enter the name of the geofence as it appears in TeslaMate."
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          },
+          {
+            "type": "text",
+            "name": "geofence",
+            "title": {
+              "en": "Geofence"
+            },
+            "placeholder": {
+              "en": "Home"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "geofence",
+            "type": "string",
+            "title": {
+              "en": "Geofence"
+            },
+            "example": {
+              "en": "Home"
+            }
+          }
+        ]
+      },
+      {
+        "id": "geofence_left",
+        "title": {
+          "en": "Left a geofence"
+        },
+        "titleFormatted": {
+          "en": "Left [[geofence]]"
+        },
+        "hint": {
+          "en": "Enter the name of the geofence as it appears in TeslaMate."
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          },
+          {
+            "type": "text",
+            "name": "geofence",
+            "title": {
+              "en": "Geofence"
+            },
+            "placeholder": {
+              "en": "Home"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "geofence",
+            "type": "string",
+            "title": {
+              "en": "Geofence"
+            },
+            "example": {
+              "en": "Home"
+            }
+          }
+        ]
+      },
+      {
+        "id": "vehicle_locked_true",
+        "title": {
+          "en": "The car was locked"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "vehicle_locked_false",
+        "title": {
+          "en": "The car was unlocked"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "doors_open_true",
+        "title": {
+          "en": "A door was opened"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "doors_open_false",
+        "title": {
+          "en": "All doors were closed"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "windows_open_true",
+        "title": {
+          "en": "A window was opened"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "windows_open_false",
+        "title": {
+          "en": "All windows were closed"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "climate_on_true",
+        "title": {
+          "en": "Climate turned on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "climate_on_false",
+        "title": {
+          "en": "Climate turned off"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "measure_inside_temperature_changed",
+        "title": {
+          "en": "The inside temperature changed"
+        },
+        "tokens": [
+          {
+            "name": "measure_inside_temperature",
+            "type": "number",
+            "title": {
+              "en": "Inside temperature"
+            },
+            "example": 21.5
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "measure_outside_temperature_changed",
+        "title": {
+          "en": "The outside temperature changed"
+        },
+        "tokens": [
+          {
+            "name": "measure_outside_temperature",
+            "type": "number",
+            "title": {
+              "en": "Outside temperature"
+            },
+            "example": 21.5
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "is_at_geofence",
+        "title": {
+          "en": "The car !{{is|isn't}} at a geofence"
+        },
+        "titleFormatted": {
+          "en": "The car !{{is|isn't}} at [[geofence]]"
+        },
+        "hint": {
+          "en": "Enter the name of the geofence as it appears in TeslaMate."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          },
+          {
+            "type": "text",
+            "name": "geofence",
+            "title": {
+              "en": "Geofence"
+            },
+            "placeholder": {
+              "en": "Home"
+            }
+          }
+        ]
+      },
+      {
+        "id": "is_locked",
+        "title": {
+          "en": "The car !{{is|isn't}} locked"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "has_doors_open",
+        "title": {
+          "en": "The car !{{has|doesn't have}} a door open"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "has_windows_open",
+        "title": {
+          "en": "The car !{{has|doesn't have}} a window open"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "is_climate_on",
+        "title": {
+          "en": "Climate !{{is|isn't}} on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      }
+    ]
+  },
   "drivers": [
     {
       "name": {
@@ -48,7 +439,14 @@
         "measure_range",
         "geofence",
         "latitude",
-        "longitude"
+        "longitude",
+        "vehicle_locked",
+        "doors_open",
+        "windows_open",
+        "climate_on",
+        "measure_inside_temperature",
+        "measure_outside_temperature",
+        "measure_odometer"
       ],
       "energy": {
         "electricCar": true
@@ -80,6 +478,40 @@
     }
   ],
   "capabilities": {
+    "climate_on": {
+      "type": "boolean",
+      "title": {
+        "en": "Climate"
+      },
+      "insightsTitleTrue": {
+        "en": "Climate turned on"
+      },
+      "insightsTitleFalse": {
+        "en": "Climate turned off"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/climate.svg"
+    },
+    "doors_open": {
+      "type": "boolean",
+      "title": {
+        "en": "Doors open"
+      },
+      "insightsTitleTrue": {
+        "en": "Door opened"
+      },
+      "insightsTitleFalse": {
+        "en": "Doors closed"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/door.svg"
+    },
     "geofence": {
       "type": "string",
       "title": {
@@ -124,6 +556,52 @@
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/longitude.svg"
     },
+    "measure_inside_temperature": {
+      "type": "number",
+      "title": {
+        "en": "Inside temperature"
+      },
+      "units": {
+        "en": "°C"
+      },
+      "decimals": 1,
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/inside-temperature.svg"
+    },
+    "measure_odometer": {
+      "type": "number",
+      "title": {
+        "en": "Odometer"
+      },
+      "units": {
+        "en": "km"
+      },
+      "min": 0,
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/odometer.svg"
+    },
+    "measure_outside_temperature": {
+      "type": "number",
+      "title": {
+        "en": "Outside temperature"
+      },
+      "units": {
+        "en": "°C"
+      },
+      "decimals": 1,
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/outside-temperature.svg"
+    },
     "measure_range": {
       "type": "number",
       "title": {
@@ -139,6 +617,40 @@
       "insights": true,
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/range.svg"
+    },
+    "vehicle_locked": {
+      "type": "boolean",
+      "title": {
+        "en": "Locked"
+      },
+      "insightsTitleTrue": {
+        "en": "Locked"
+      },
+      "insightsTitleFalse": {
+        "en": "Unlocked"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/locked.svg"
+    },
+    "windows_open": {
+      "type": "boolean",
+      "title": {
+        "en": "Windows open"
+      },
+      "insightsTitleTrue": {
+        "en": "Window opened"
+      },
+      "insightsTitleFalse": {
+        "en": "Windows closed"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/window.svg"
     }
   }
 }

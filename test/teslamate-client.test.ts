@@ -114,6 +114,29 @@ await test("reports the rated range in km", () => {
   );
 });
 
+await test("reports yes/no values, ignoring anything but true, false and empty", () => {
+  for (const [topic, property] of [
+    ["locked", "locked"], ["doors_open", "doorsOpen"], ["windows_open", "windowsOpen"], ["is_climate_on", "climateOn"],
+  ]) {
+    assert.deepEqual(
+      reportedStates(topic, ["true", "false", "maybe", ""]),
+      [{ [property]: true }, { [property]: false }, { [property]: null }],
+    );
+  }
+});
+
+await test("reports temperatures, including below zero", () => {
+  assert.deepEqual(
+    reportedStates("inside_temp", ["20.8", "-7.5", "warm", ""]),
+    [{ insideTemperature: 20.8 }, { insideTemperature: -7.5 }, { insideTemperature: null }],
+  );
+  assert.deepEqual(reportedStates("outside_temp", ["-0.5"]), [{ outsideTemperature: -0.5 }]);
+});
+
+await test("reports the odometer in km", () => {
+  assert.deepEqual(reportedStates("odometer", ["1653.21", "-1"]), [{ odometerKm: 1653.21 }]);
+});
+
 await test("maps Tesla charging states to Homey's, with unrecognized states unknown", () => {
   assert.deepEqual(
     reportedStates("charging_state", ["Starting", "Charging", "Stopped", "Complete", "NoPower", "Disconnected", "Surprise", ""]),
