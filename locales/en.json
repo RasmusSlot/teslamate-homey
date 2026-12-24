@@ -1,1 +1,6 @@
-{}
+{
+  "settings": {
+    "title": "TeslaMate",
+    "subtitle": "Connect to the MQTT broker that TeslaMate publishes to."
+  }
+}
