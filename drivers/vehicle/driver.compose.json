@@ -9,7 +9,14 @@
     "measure_range",
     "geofence",
     "latitude",
-    "longitude"
+    "longitude",
+    "vehicle_locked",
+    "doors_open",
+    "windows_open",
+    "climate_on",
+    "measure_inside_temperature",
+    "measure_outside_temperature",
+    "measure_odometer"
   ],
   "energy": {
     "electricCar": true

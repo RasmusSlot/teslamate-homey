@@ -1,0 +1,17 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Locked"
+  },
+  "insightsTitleTrue": {
+    "en": "Locked"
+  },
+  "insightsTitleFalse": {
+    "en": "Unlocked"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/locked.svg"
+}

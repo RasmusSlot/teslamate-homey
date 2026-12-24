@@ -20,6 +20,29 @@ export type VehicleState = {
   geofence: string | null;
   latitude: number | null;
   longitude: number | null;
+  locked: boolean | null;
+  doorsOpen: boolean | null;
+  windowsOpen: boolean | null;
+  climateOn: boolean | null;
+  insideTemperature: number | null;
+  outsideTemperature: number | null;
+  odometerKm: number | null;
+};
+
+const UNKNOWN_STATE: Readonly<VehicleState> = {
+  batteryLevel: null,
+  chargingState: null,
+  rangeKm: null,
+  geofence: null,
+  latitude: null,
+  longitude: null,
+  locked: null,
+  doorsOpen: null,
+  windowsOpen: null,
+  climateOn: null,
+  insideTemperature: null,
+  outsideTemperature: null,
+  odometerKm: null,
 };
 
 export type Vehicle = {
@@ -50,11 +73,24 @@ const CHARGING_STATES = new Map<string, ChargingState>([
   ["Disconnected", "plugged_out"],
 ]);
 
-function parseNumber(payload: string, max: number): number | null | undefined {
-  if (payload === "") return null;
-  if (!/^\d+(\.\d+)?$/.test(payload)) return undefined;
-  const value = Number(payload);
-  return value <= max ? value : undefined;
+/** Returns `undefined` for malformed payloads, which are ignored. */
+type StateParser = (payload: string) => Partial<VehicleState> | undefined;
+
+function numberParser(property: keyof VehicleState, min: number, max: number): StateParser {
+  return (payload) => {
+    if (payload === "") return { [property]: null };
+    if (!/^-?\d+(\.\d+)?$/.test(payload)) return undefined;
+    const value = Number(payload);
+    return value >= min && value <= max ? { [property]: value } : undefined;
+  };
+}
+
+function booleanParser(property: keyof VehicleState): StateParser {
+  return (payload) => {
+    if (payload === "") return { [property]: null };
+    if (payload !== "true" && payload !== "false") return undefined;
+    return { [property]: payload === "true" };
+  };
 }
 
 function parseLocation(payload: string): Partial<VehicleState> | undefined {
@@ -71,22 +107,20 @@ function parseLocation(payload: string): Partial<VehicleState> | undefined {
   return { latitude, longitude };
 }
 
-/** Returns `undefined` for malformed payloads, which are ignored. */
-type StateParser = (payload: string) => Partial<VehicleState> | undefined;
-
 /** Parsers by topic name. TeslaMate publishes an empty payload for "no value". */
 const STATE_PARSERS = new Map<string, StateParser>([
-  ["battery_level", (payload) => {
-    const batteryLevel = parseNumber(payload, 100);
-    return batteryLevel === undefined ? undefined : { batteryLevel };
-  }],
-  ["rated_battery_range_km", (payload) => {
-    const rangeKm = parseNumber(payload, Infinity);
-    return rangeKm === undefined ? undefined : { rangeKm };
-  }],
+  ["battery_level", numberParser("batteryLevel", 0, 100)],
+  ["rated_battery_range_km", numberParser("rangeKm", 0, Infinity)],
   ["charging_state", (payload) => ({ chargingState: CHARGING_STATES.get(payload) ?? null })],
   ["geofence", (payload) => ({ geofence: payload || null })],
   ["location", parseLocation],
+  ["locked", booleanParser("locked")],
+  ["doors_open", booleanParser("doorsOpen")],
+  ["windows_open", booleanParser("windowsOpen")],
+  ["is_climate_on", booleanParser("climateOn")],
+  ["inside_temp", numberParser("insideTemperature", -100, 100)],
+  ["outside_temp", numberParser("outsideTemperature", -100, 100)],
+  ["odometer", numberParser("odometerKm", 0, Infinity)],
 ]);
 
 const TOPICS = ["display_name", "model", ...STATE_PARSERS.keys()].map((property) => `teslamate/cars/+/${property}`);
@@ -187,14 +221,7 @@ export class TeslaMateClient extends EventEmitter<TeslaMateEvents> {
         id,
         name: `Tesla ${id}`,
         model: null,
-        state: {
-          batteryLevel: null,
-          chargingState: null,
-          rangeKm: null,
-          geofence: null,
-          latitude: null,
-          longitude: null,
-        },
+        state: { ...UNKNOWN_STATE },
       };
       this.vehicles.set(id, vehicle);
     }
