@@ -486,7 +486,8 @@
       ],
       "images": {
         "small": "/drivers/vehicle/assets/images/small.png",
-        "large": "/drivers/vehicle/assets/images/large.png"
+        "large": "/drivers/vehicle/assets/images/large.png",
+        "xlarge": "/drivers/vehicle/assets/images/xlarge.png"
       },
       "id": "vehicle"
     }
