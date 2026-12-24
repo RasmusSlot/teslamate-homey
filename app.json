@@ -87,7 +87,8 @@
       },
       "getable": true,
       "setable": false,
-      "uiComponent": "sensor"
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/geofence.svg"
     },
     "latitude": {
       "type": "number",
@@ -103,7 +104,8 @@
       "getable": true,
       "setable": false,
       "insights": false,
-      "uiComponent": "sensor"
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/latitude.svg"
     },
     "longitude": {
       "type": "number",
@@ -119,7 +121,8 @@
       "getable": true,
       "setable": false,
       "insights": false,
-      "uiComponent": "sensor"
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/longitude.svg"
     },
     "measure_range": {
       "type": "number",
@@ -134,7 +137,8 @@
       "getable": true,
       "setable": false,
       "insights": true,
-      "uiComponent": "sensor"
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/range.svg"
     }
   }
 }
