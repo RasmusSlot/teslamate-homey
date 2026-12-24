@@ -25,6 +25,8 @@ export type VehicleState = {
 export type Vehicle = {
   id: string;
   name: string;
+  /** "S", "3", "X", "Y" or "Cybertruck"; `null` when unknown. */
+  model: string | null;
   state: VehicleState;
 };
 
@@ -87,7 +89,7 @@ const STATE_PARSERS = new Map<string, StateParser>([
   ["location", parseLocation],
 ]);
 
-const TOPICS = ["display_name", ...STATE_PARSERS.keys()].map((property) => `teslamate/cars/+/${property}`);
+const TOPICS = ["display_name", "model", ...STATE_PARSERS.keys()].map((property) => `teslamate/cars/+/${property}`);
 const TOPIC_PATTERN = /^teslamate\/cars\/([^/]+)\/([^/]+)$/;
 
 /** Holds the app's single broker connection and the latest state of every TeslaMate vehicle. */
@@ -184,6 +186,7 @@ export class TeslaMateClient extends EventEmitter<TeslaMateEvents> {
       vehicle = {
         id,
         name: `Tesla ${id}`,
+        model: null,
         state: {
           batteryLevel: null,
           chargingState: null,
@@ -198,6 +201,10 @@ export class TeslaMateClient extends EventEmitter<TeslaMateEvents> {
 
     if (property === "display_name") {
       vehicle.name = payload.trim() || `Tesla ${id}`;
+      return;
+    }
+    if (property === "model") {
+      vehicle.model = payload || null;
       return;
     }
     const change = STATE_PARSERS.get(property)?.(payload);
