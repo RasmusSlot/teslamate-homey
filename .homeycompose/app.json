@@ -1,7 +1,7 @@
 {
   "id": "com.rasmusslot.teslamate",
   "version": "1.0.0",
-  "compatibility": ">=12.4.0",
+  "compatibility": ">=12.4.5",
   "sdk": 3,
   "runtime": "nodejs",
   "brandColor": "#363636",

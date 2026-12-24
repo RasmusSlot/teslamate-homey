@@ -9,13 +9,14 @@ export default class VehicleDriver extends Homey.Driver {
   public override async onInit() {
     const { teslaMate } = this.homey.app as TeslaMateApp;
 
-    const syncDevices = (vehicleId?: string) => {
+    teslaMate.on("connection", () => {
+      for (const device of this.getDevices() as VehicleDevice[]) device.sync();
+    });
+    teslaMate.on("state", (vehicleId, change) => {
       for (const device of this.getDevices() as VehicleDevice[]) {
-        if (vehicleId === undefined || device.vehicleId === vehicleId) device.sync();
+        if (device.vehicleId === vehicleId) device.applyState(change);
       }
-    };
-    teslaMate.on("connection", () => syncDevices());
-    teslaMate.on("battery", (vehicleId) => syncDevices(vehicleId));
+    });
   }
 
   public override async onPairListDevices() {

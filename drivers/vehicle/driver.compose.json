@@ -4,7 +4,12 @@
   },
   "class": "car",
   "capabilities": [
-    "measure_battery"
+    "measure_battery",
+    "ev_charging_state",
+    "measure_range",
+    "geofence",
+    "latitude",
+    "longitude"
   ],
   "energy": {
     "electricCar": true

@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Longitude"
+  },
+  "units": {
+    "en": "°"
+  },
+  "min": -180,
+  "max": 180,
+  "decimals": 5,
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/longitude.svg"
+}

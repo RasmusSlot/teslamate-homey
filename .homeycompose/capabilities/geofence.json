@@ -1,0 +1,10 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Geofence"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/geofence.svg"
+}
