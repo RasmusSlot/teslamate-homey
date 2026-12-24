@@ -13,7 +13,17 @@
     "en": "TeslaMate"
   },
   "description": {
-    "en": "Connects and exposes data from a local TeslaMate instance."
+    "en": "Let your home respond to your Tesla"
+  },
+  "tags": {
+    "en": [
+      "tesla",
+      "teslamate",
+      "mqtt",
+      "car",
+      "ev",
+      "electric vehicle"
+    ]
   },
   "category": [
     "tools"

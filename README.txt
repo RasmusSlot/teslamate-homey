@@ -1,5 +1,3 @@
-Bring your Tesla into Homey using your own TeslaMate installation. The app reads the data TeslaMate publishes to your local MQTT broker, so you don't need to share your Tesla account with it.
+Your home can do more when it knows what your car is up to. Turn on the lights when you arrive, get a reminder when the car is left unlocked, or start charging routines when the battery runs low.
 
-See the battery level, range, charging state, location, temperatures and more for each car, and start Flows when your car arrives home, starts charging or is left unlocked. The app only reads data and cannot control your car.
-
-You need a running TeslaMate installation with MQTT enabled, and a broker that Homey can reach. Enter the broker details in the app settings, then add your car as a device.
+This app uses the data from your own TeslaMate installation over your local network, so you don't have to share your Tesla account with another service. It only reads data and cannot control your car. You need TeslaMate with an MQTT broker that can be reached from your network.
