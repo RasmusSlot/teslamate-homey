@@ -9,11 +9,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Publish Homey App
-        uses: athombv/github-action-homey-app-publish@master
-        id: publish
+      - uses: pnpm/action-setup@v4
         with:
-          personal_access_token: ${{ secrets.HOMEY_PAT }}
+          run_install: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Publish Homey App
+        id: publish
+        run: |
+          pnpm exec homey app publish
+          echo "url=https://tools.developer.homey.app/apps/app/$(jq --raw-output .id app.json)" >> "$GITHUB_OUTPUT"
+        env:
+          HOMEY_HEADLESS: "1"
+          HOMEY_PAT: ${{ secrets.HOMEY_PAT }}
 
       - name: URL
         run: |
