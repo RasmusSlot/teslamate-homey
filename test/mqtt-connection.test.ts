@@ -97,7 +97,7 @@ await test("closes a client after MQTT.js reports its connection timeout", async
     return fake.client;
   };
 
-  await assert.rejects(testMqttConnection(validSettings, connect, 5), /timeout/i);
+  await assert.rejects(testMqttConnection(validSettings, connect, 5), /did not respond in time/i);
 
   assert.equal(capturedOptions?.connectTimeout, 5);
   assert.equal(fake.endCalls, 1);
@@ -116,6 +116,40 @@ await test("rejects when the broker closes the connection before acknowledging i
     await assert.rejects(testMqttConnection({ ...validSettings, port }, undefined, 1_000), /closed the connection/i);
   } finally {
     server.close();
+  }
+});
+
+await test("explains a refused connection to a name with several addresses", async () => {
+  const server = createServer();
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  const { port } = server.address() as AddressInfo;
+  server.close();
+  await once(server, "close");
+
+  await assert.rejects(
+    testMqttConnection({ ...validSettings, host: "localhost", port }, undefined, 1_000),
+    /refused the connection.*host and port/i,
+  );
+});
+
+await test("explains what to check for common connection errors", async () => {
+  for (const [code, expected] of [
+    ["ENOTFOUND", /hostname/i],
+    ["EHOSTUNREACH", /cannot be reached/i],
+    ["ETIMEDOUT", /did not respond in time/i],
+    ["ECONNRESET", /closed the connection.*TLS/i],
+    ["DEPTH_ZERO_SELF_SIGNED_CERT", /not trusted.*CA certificate/i],
+    ["ERR_TLS_CERT_ALTNAME_INVALID", /different hostname/i],
+    [4, /username and password/i],
+    [5, /username and password/i],
+  ] as const) {
+    const fake = createFakeClient();
+    const connect = (_options: IClientOptions) => {
+      queueMicrotask(() => fake.emit("error", Object.assign(new Error("raw"), { code })));
+      return fake.client;
+    };
+    await assert.rejects(testMqttConnection(validSettings, connect, 50), expected);
   }
 });
 

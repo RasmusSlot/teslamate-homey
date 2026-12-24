@@ -3,7 +3,7 @@ import mqtt, { type MqttClient } from "mqtt";
 /* eslint-disable import/no-unresolved, import/extensions, node/no-missing-import -- TypeScript emits mqtt-connection.js from mqtt-connection.ts. */
 import {
   brokerConnectionOptions,
-  sanitizeConnectionError,
+  describeConnectionError,
   type BrokerSettings,
   type MqttConnect,
 } from "./mqtt-connection.js";
@@ -169,7 +169,7 @@ export class TeslaMateClient extends EventEmitter<TeslaMateEvents> {
         resubscribe: false,
       });
     } catch (error) {
-      throw sanitizeConnectionError(error, settings);
+      throw describeConnectionError(error, settings);
     }
     this.mqttClient = client;
 
@@ -178,7 +178,7 @@ export class TeslaMateClient extends EventEmitter<TeslaMateEvents> {
       if (this.mqttClient === client) listener(...args);
     };
     const fail = (error: Error) => {
-      this.emit("failure", sanitizeConnectionError(error, settings));
+      this.emit("failure", describeConnectionError(error, settings));
     };
 
     client.on("connect", whenCurrent(() => {
